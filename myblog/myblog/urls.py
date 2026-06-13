@@ -16,13 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.http import HttpResponse
-from django.urls import path
+from django.urls import path, include
 
 from mytask import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about/', views.about),
-    path('', views.homepage),
-    
+    path('', views.homepage, name='home'),
+    path('creat/', views.createblog),
+    path('save_blog/', views.save_blog),
 ]
