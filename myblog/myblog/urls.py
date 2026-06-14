@@ -20,10 +20,14 @@ from django.urls import path, include
 
 from mytask import views
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about/', views.about),
     path('', views.homepage, name='home'),
     path('creat/', views.createblog),
     path('save_blog/', views.save_blog),
+    path('filterblog/', views.filter_blog, name='filterblog'),
+    path('detail/<int:blogid>/', views.detail_blog, name='detail'),
+    path('blog/', include('mytask.urls'))
 ]
