@@ -29,5 +29,13 @@ urlpatterns = [
     path('save_blog/', views.save_blog),
     path('filterblog/', views.filter_blog, name='filterblog'),
     path('detail/<int:blogid>/', views.detail_blog, name='detail'),
-    path('blog/', include('mytask.urls'))
+    path('blog/', include('mytask.urls')),
+    
+    # Day 5 
+    path('createblog/', views.createblog),
+    path('api/', views.MyBlogView.as_view()),
+    path('blogtemplate/', views.MyBlogTemplateView.as_view()),
+    path('blogdetail/<int:pk>/', views.MyBlogDetailView.as_view(), name='blogdetail'),
+    path('createblogview/', views.CreateBlogView.as_view(), name='createblogview'),
+    path('createblogview2/', views.CreateBlogView.as_view(), name='createblogview'),
 ]
