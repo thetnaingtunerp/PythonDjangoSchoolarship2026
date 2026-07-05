@@ -38,4 +38,8 @@ urlpatterns = [
     path('blogdetail/<int:pk>/', views.MyBlogDetailView.as_view(), name='blogdetail'),
     path('createblogview/', views.CreateBlogView.as_view(), name='createblogview'),
     path('createblogview2/', views.CreateBlogView.as_view(), name='createblogview'),
+    
+    # Day 6
+    path('register/', views.register, name='register'),
+    path('login/', views.login_view, name='login'),
 ]

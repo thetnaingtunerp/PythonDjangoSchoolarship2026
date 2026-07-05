@@ -5,6 +5,7 @@ from .models import *
 from .tests import sumnumber
 
 from .forms import *
+from django.contrib.auth import authenticate, login, logout
 
 
 # Create your views here.
@@ -146,7 +147,7 @@ class CreateBlogView(CreateView): #POST
             return self.form_invalid(form)
         return super().form_valid(form)
     
-class UpdateBlogView(UpdateView): #PUT
+class UpdateBlogView(CreateView): #PUT
     template_name = 'createblog.html'
     model = MyBlog
     form_class = MyblogModelForm
@@ -165,4 +166,33 @@ class DeleteBlogView(DeleteView): #DELETE
     template_name = 'deleteblog.html'
     model = MyBlog
     success_url = '/'
-    
+
+def register(request):
+    form = RegisterForm()
+    if request.method == 'POST':
+        fm = RegisterForm(request.POST)
+        if fm.is_valid():
+            fm.save()
+            
+            return redirect('/')
+        else:
+            print(fm.errors)
+            return render(request, 'register.html', {'form': fm})
+    context = {"form": form}
+    return render(request, 'register.html', context)
+
+def login_view(request):
+    if request.method == "POST":
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+        if user:
+            login(request, user)
+            return redirect('/')
+        else:
+            return redirect('/register')
+        
+
+    return render(request, 'login.html')
+
+
