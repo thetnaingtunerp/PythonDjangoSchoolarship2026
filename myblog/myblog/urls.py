@@ -18,8 +18,12 @@ from django.contrib import admin
 from django.http import HttpResponse
 from django.urls import path, include
 
+
 from mytask import views
 
+from rest_framework import routers
+router = routers.DefaultRouter()
+router.register(r'posts', views.PostDataViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,7 +34,7 @@ urlpatterns = [
     path('filterblog/', views.filter_blog, name='filterblog'),
     path('detail/<int:blogid>/', views.detail_blog, name='detail'),
     path('blog/', include('mytask.urls')),
-    
+
     # Day 5 
     path('createblog/', views.createblog),
     path('api/', views.MyBlogView.as_view()),
@@ -41,5 +45,15 @@ urlpatterns = [
     
     # Day 6
     path('register/', views.register, name='register'),
-    path('login/', views.login_view, name='login'),
+    path('accounts/login/', views.login_view, name='login'),
+    
+    path("api-auth/", include("rest_framework.urls")),
+    
+    #day 8
+    path('postdata/', views.postdata_list, name='postdata_list'),
+    path('postdata/<int:pk>/', views.postdata_detail, name='postdata_detail'),
+    
+    path('postdata2/', views.PostDataListCreateView.as_view(), name='PostDataListCreateView'),
+    
+    path('api/', include(router.urls)), #api/posts/
 ]

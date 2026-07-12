@@ -37,11 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'crispy_forms',
-    'crispy_bootstrap5',
+    "rest_framework",  
     
     'mytask',
 ]
+
 
 
 MIDDLEWARE = [
@@ -122,6 +122,4 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-CRISPY_TEMPLATE_PACK = "bootstrap5"
 

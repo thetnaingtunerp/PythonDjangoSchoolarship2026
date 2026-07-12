@@ -17,3 +17,11 @@ class MyBlog(models.Model):
     def __str__(self):
         return self.title
 
+
+class PostData(models.Model):
+    title = models.CharField(max_length=30)
+    post_body = models.TextField()
+    created_date = models.DateField()
+
+    def __str__(self):
+        return self.title

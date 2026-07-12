@@ -7,3 +7,4 @@ class MyBlogAdmin(admin.ModelAdmin):
 
 admin.site.register(Category)
 admin.site.register(MyBlog, MyBlogAdmin)
+admin.site.register(PostData)

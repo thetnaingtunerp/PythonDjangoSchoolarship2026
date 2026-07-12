@@ -1,3 +1,4 @@
+from django.http import JsonResponse
 from django.shortcuts import render, HttpResponse, redirect
 from django.views import View
 from django.views.generic import TemplateView, ListView, DetailView, CreateView,DeleteView
@@ -7,13 +8,24 @@ from .tests import sumnumber
 from .forms import *
 from django.contrib.auth import authenticate, login, logout
 
+from django.contrib.auth.decorators import login_required
+
+from .serializers import PostDataSerializer
+from rest_framework.decorators import api_view
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework import viewsets
 
 # Create your views here.
+
+@login_required
 def about(request):
     ans=sumnumber(40,20)
     print(ans)
     return render(request, 'about.html')
 
+@login_required
 def homepage(request):
     title = "My Blog Title"
     cat_data = Category.objects.all()
@@ -26,7 +38,7 @@ def homepage(request):
         }
     return render(request, 'home.html', contex)
 
-
+@login_required
 def createblog(request):
     if request.method == 'POST':
         cate =request.POST.get('category')
@@ -111,8 +123,19 @@ class MyBlogView(View):
 #         context['datas'] = category
 #         context['blogs'] = blogs
 #         return context
+class LoginRequiredMixin:
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect('login')  # Redirect to the login page if not authenticated
+        return super().dispatch(request, *args, **kwargs)
 
-class MyBlogTemplateView(ListView): #GET
+class MangaerRequiredMixin:
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated or not request.user.is_superuser:
+            return redirect('login')  # Redirect to the login page if not authenticated or not a manager
+        return super().dispatch(request, *args, **kwargs)
+
+class MyBlogTemplateView(MangaerRequiredMixin,ListView): #GET
     template_name = 'home.html'
     model = MyBlog
     context_object_name = 'blogs'
@@ -192,7 +215,94 @@ def login_view(request):
         else:
             return redirect('/register')
         
-
     return render(request, 'login.html')
 
+
+# Day 8 - Serializer
+@api_view(["GET", 'POST'])
+def postdata_list(request):
+    if request.method == 'GET':
+        postdata = PostData.objects.all()
+        serializer = PostDataSerializer(postdata, many=True)
+        return Response(serializer.data)
+    
+    elif request.method == 'POST':
+        serializer = PostDataSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['GET', 'PUT', 'DELETE'])
+def postdata_detail(request, pk):
+    try:
+        postdata = PostData.objects.get(pk=pk)
+    except PostData.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == 'GET':
+        serializer = PostDataSerializer(postdata)
+        return Response(serializer.data)
+    
+    elif request.method == 'PUT':
+        serializer = PostDataSerializer(postdata, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    elif request.method == 'DELETE':
+        postdata.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PostDataListCreateView(APIView):
+    def get(self, request):
+        postdata = PostData.objects.all()
+        serializer = PostDataSerializer(postdata, many=True)
+        return Response(serializer.data)
+
+    def post(self, request):
+        serializer = PostDataSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class PostDataDetailView(APIView):
+    def get_object(self, pk):
+        try:
+            return PostData.objects.get(pk=pk)
+        except PostData.DoesNotExist:
+            return None
+
+    def get(self, request, pk):
+        postdata = self.get_object(pk)
+        if postdata is None:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        serializer = PostDataSerializer(postdata)
+        return Response(serializer.data)
+
+    def put(self, request, pk):
+        postdata = self.get_object(pk)
+        if postdata is None:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        serializer = PostDataSerializer(postdata, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, pk):
+        postdata = self.get_object(pk)
+        if postdata is None:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        postdata.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PostDataViewSet(viewsets.ModelViewSet):
+    queryset = PostData.objects.all()
+    serializer_class = PostDataSerializer
+    
 
