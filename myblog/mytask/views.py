@@ -10,7 +10,7 @@ from django.contrib.auth import authenticate, login, logout
 
 from django.contrib.auth.decorators import login_required
 
-from .serializers import PostDataSerializer
+from .serializers import PostDataSerializer,RegisterSerializer
 from rest_framework.decorators import api_view
 from rest_framework import status
 from rest_framework.response import Response
@@ -306,3 +306,90 @@ class PostDataViewSet(viewsets.ModelViewSet):
     serializer_class = PostDataSerializer
     
 
+# Day 9
+from rest_framework import mixins
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+
+class PostDataListCreateView2(mixins.ListModelMixin,
+                              mixins.CreateModelMixin,
+                            
+                              generics.GenericAPIView):
+    queryset = PostData.objects.all()
+    serializer_class = PostDataSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        return self.create(request, *args, **kwargs)
+
+
+class PostDataDetailView2(mixins.RetrieveModelMixin,
+                          mixins.UpdateModelMixin,
+                          mixins.DestroyModelMixin,
+                          generics.GenericAPIView):
+    queryset = PostData.objects.all()
+    serializer_class = PostDataSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.retrieve(request, *args, **kwargs)
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)
+
+
+
+class RegisterView(APIView):
+
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+
+        serializer = RegisterSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=201)
+
+        return Response(serializer.errors, status=400)
+
+
+class LoginView(APIView):
+
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+
+        username = request.data.get("username")
+        password = request.data.get("password")
+
+        user = authenticate(
+            username=username,
+            password=password
+        )
+
+        if user:
+
+            login(request, user)
+
+            return Response({
+                "message":"Login Success"
+            })
+
+        return Response({
+            "message":"Invalid Credentials"
+        }, status=400)
+
+class LogoutView(APIView):
+
+    def post(self, request):
+
+        logout(request)
+
+        return Response({
+            "message":"Logout Success"
+        })

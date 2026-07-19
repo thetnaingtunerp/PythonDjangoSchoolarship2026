@@ -24,6 +24,7 @@ from mytask import views
 from rest_framework import routers
 router = routers.DefaultRouter()
 router.register(r'posts', views.PostDataViewSet)
+router.register(r'users', views.UserViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -56,4 +57,11 @@ urlpatterns = [
     path('postdata2/', views.PostDataListCreateView.as_view(), name='PostDataListCreateView'),
     
     path('api/', include(router.urls)), #api/posts/
+
+    #Day 9
+    path('mixin/', views.PostDataListCreateView2.as_view(), name='PostDataListCreateView2'),
+    path('mixin/<int:pk>/', views.PostDataDetailView2.as_view(), name='PostDataDetailView2'),
+    path('register_api/', views.RegisterView.as_view(), name='register'),
+    path('login_api/', views.LoginView.as_view(), name='login_api'),
+    path('logout_api/', views.LogoutView.as_view(), name='logout_api'),
 ]
