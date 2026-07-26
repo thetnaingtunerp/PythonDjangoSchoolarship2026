@@ -242,9 +242,7 @@
 				                                	<h6><a href="#">{{ item.product.name }}</a></h6>
 				                                	<p>{{ item.quantity }} x - <span class="price">${{ item.product.price }}</span></p>
 				                                </div><!--/.cart-list-txt-->
-				                                <div class="cart-close">
-				                                	<span class="lnr lnr-cross"></span>
-				                                </div><!--/.cart-close-->
+				                               <a href="/removecart/{{item.product.id}}/">x</a>
 				                            </li><!--/.single-cart-list -->
 											{% endfor %}
 				                           

@@ -100,8 +100,8 @@ $(document).ready(function(){
 
 
 	// 4. cart-close
-		$(".cart-close").click(function(){
-			$(this).parents(".single-cart-list").fadeOut();
-		});
+		// $(".cart-close").click(function(){
+		// 	$(this).parents(".single-cart-list").fadeOut();
+		// });
 
 });

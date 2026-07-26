@@ -37,3 +37,8 @@ def checkout(request):
         )
     Cart.objects.all().delete()
     return redirect('home')
+
+def remove_from_cart(request, product_id):
+    cart_item = Cart.objects.get(product_id=product_id)
+    cart_item.delete()
+    return redirect('home')
