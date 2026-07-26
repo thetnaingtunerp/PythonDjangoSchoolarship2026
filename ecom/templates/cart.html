@@ -1,0 +1,21 @@
+<!-- cart list view -->
+ <table class="table table-bordered">
+     <thead>
+         <tr>
+             <th>Product</th>
+             <th>Quantity</th>
+             <th>Price</th>
+         </tr>
+     </thead>
+     <tbody>
+            {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.product.price }}</td>
+                </tr>
+            {% endfor %}
+     </tbody>
+
+     <!-- checkout button     -->
+      <a href="{% url 'checkout' %}" class="btn btn-primary">Checkout</a>

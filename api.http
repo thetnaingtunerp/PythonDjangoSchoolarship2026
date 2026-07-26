@@ -1,0 +1,15 @@
+GET /hello/
+
+# Obtain JWT Tokens
+POST /api/token/
+Content-Type: application/json
+
+{
+    "username": "your_username",
+    "password": "your_password"
+}
+
+#  Access Protected Endpoint
+GET /api/hello/
+Authorization: Bearer <access_token>
+

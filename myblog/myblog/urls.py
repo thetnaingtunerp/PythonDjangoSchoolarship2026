@@ -24,7 +24,15 @@ from mytask import views
 from rest_framework import routers
 router = routers.DefaultRouter()
 router.register(r'posts', views.PostDataViewSet)
-router.register(r'users', views.UserViewSet)
+
+
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -64,4 +72,10 @@ urlpatterns = [
     path('register_api/', views.RegisterView.as_view(), name='register'),
     path('login_api/', views.LoginView.as_view(), name='login_api'),
     path('logout_api/', views.LogoutView.as_view(), name='logout_api'),
+
+    #Day 10
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('hello/', views.HelloView.as_view(), name='hello'),
+
 ]

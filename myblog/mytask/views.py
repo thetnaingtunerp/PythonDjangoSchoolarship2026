@@ -17,6 +17,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import viewsets
 
+from rest_framework.permissions import IsAuthenticated
+
 # Create your views here.
 
 @login_required
@@ -393,3 +395,12 @@ class LogoutView(APIView):
         return Response({
             "message":"Logout Success"
         })
+
+# Day 10
+
+class HelloView(APIView):
+    permission_classes = (IsAuthenticated, )
+
+    def get(self, request):
+        content = {'message': 'Hello, PythonDjangoSchoolarship2026'}
+        return Response(content)

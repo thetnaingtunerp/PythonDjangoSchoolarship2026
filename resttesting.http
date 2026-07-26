@@ -1,0 +1,15 @@
+
+
+# POST http://localhost:8000/api/token/
+# Content-Type: application/json
+
+# {
+#     "username": "mgmg",
+#     "password": "mgmg1234"
+# }
+
+
+GET http://localhost:8000/hello/
+Authorization: Bearer "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg0NDQwMzQ5LCJpYXQiOjE3ODQ0NDAwNDksImp0aSI6IjM1NTZjNzhiMDc3MjRiYTdiMmExYmY1MTcwNTU4OTY1IiwidXNlcl9pZCI6IjEwIn0.ah8T08n3lb3Plz5HCEhaJ0JYvbTOK1VIn33bJRqYark"
+
+
