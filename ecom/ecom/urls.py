@@ -29,6 +29,11 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
 
     path('removecart/<int:product_id>/', views.remove_from_cart, name='remove_from_cart'),
+    path('product/<int:product_id>/', views.product_detail, name='product_detail'),
+
+    path('api/products/', views.product_list_api, name='product_list_api'),
+
+    path('products/', views.product_view, name='product_view'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

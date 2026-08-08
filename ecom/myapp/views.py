@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.http import JsonResponse
 
 from .models import *
 
@@ -29,8 +30,12 @@ def view_cart(request):
 
 
 def checkout(request):
+    name = request.GET.get('name')
+    phone = request.GET.get('phone')
+    sale_inv = SaleInv.objects.create(name=name, phone=phone)
     for item in Cart.objects.all():
         SaleReport.objects.create(
+            invoice=sale_inv,
             product=item.product,
             quantity_sold=item.quantity,
             subtotal=item.product.price * item.quantity
@@ -42,3 +47,27 @@ def remove_from_cart(request, product_id):
     cart_item = Cart.objects.get(product_id=product_id)
     cart_item.delete()
     return redirect('home')
+
+
+def product_detail(request, product_id):
+    product = Product.objects.get(id=product_id)
+    return render(request, 'product_detail.html', {'product': product})
+
+
+def product_list_api(request):
+    products = Product.objects.all()
+    product_list = []
+    for product in products:
+        product_list.append({
+            'id': product.id,
+            'name': product.name,
+            'description': product.description,
+            'discount_price': str(product.discount_price),
+            'price': str(product.price),
+            'stock': product.stock,
+        })
+    return JsonResponse(product_list, safe=False, status=200)
+
+
+def product_view(request):
+    return render(request, 'productlist.html')

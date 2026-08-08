@@ -239,7 +239,7 @@
 				                            <li class="single-cart-list">
 				                                <a href="#" class="photo"><img src="{{ item.product.image.url }}" class="cart-thumb" alt="image" /></a>
 				                                <div class="cart-list-txt">
-				                                	<h6><a href="#">{{ item.product.name }}</a></h6>
+				                                	<h6><a href="/product/{{ item.product.id }}/">{{ item.product.name }}</a></h6>
 				                                	<p>{{ item.quantity }} x - <span class="price">${{ item.product.price }}</span></p>
 				                                </div><!--/.cart-list-txt-->
 				                               <a href="/removecart/{{item.product.id}}/">x</a>
@@ -383,7 +383,7 @@
 										</p>
 									</div>
 								</div>
-								<h4><a href="#">{{ product.name }}</a></h4>
+								<h4><a href="/product/{{ product.id }}">{{ product.name }}</a></h4>
 								<p class="arrival-product-price">{{ product.price }}</p>
 							</div>
 						</div>

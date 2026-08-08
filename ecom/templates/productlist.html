@@ -1,0 +1,54 @@
+
+<h5>Product List</h5>
+<div id="product-list"></div>
+
+
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    
+<script>
+
+
+
+    $(document).ready(function() {
+        $.ajax({
+            url: '/api/products/',
+            method: 'GET',
+            success: function(data) {
+                console.log('Products fetched successfully:', data);
+                var productList = $('#product-list');
+                data.forEach(function(product) {
+                    var productHtml = `
+                        <div class="product">
+                            
+                            <h2>${product.name}</h2>
+                            <p>Price: $${product.price}</p>
+                            <button onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    `;
+                    productList.append(productHtml);
+                });
+                
+            },
+            error: function(error) {
+                console.error('Error fetching products:', error);
+            }
+        });
+    });
+
+    function addToCart(productId) {
+        $.ajax({
+            url: '/addtocard/' + productId + '/',
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            success: function(response) {
+                alert('Product added to cart successfully!');
+            },
+            error: function(error) {
+                console.error('Error adding product to cart:', error);
+            }
+        });
+    }
+    
+</script>

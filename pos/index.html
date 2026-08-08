@@ -1,0 +1,907 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>POS System</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #212529;
+            color: white;
+            z-index: 1000;
+        }
+
+        .brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 22px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .sidebar-menu {
+            padding: 15px 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            color: #adb5bd;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .sidebar-menu i {
+            font-size: 18px;
+        }
+
+        /* Main */
+        .main {
+            margin-left: 240px;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .search-box {
+            width: 400px;
+        }
+
+        /* Content */
+        .content {
+            padding: 25px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        /* Category */
+        .category-btn {
+            border-radius: 8px;
+            padding: 10px 18px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* Product */
+        .product-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+
+        .product-image {
+            height: 150px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            color: #6c757d;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: #0d6efd;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .stock {
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        /* Cart */
+        .cart-card {
+            background: white;
+            border-radius: 12px;
+            height: calc(100vh - 120px);
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-header {
+            padding: 18px;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .cart-body {
+            padding: 15px;
+            height: calc(100% - 260px);
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .quantity-control button {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #dee2e6;
+            padding: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .grand-total {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 13px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .brand span,
+            .sidebar-menu span {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .search-box {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .search-box {
+                width: 180px;
+            }
+
+            .cart-card {
+                position: relative;
+                height: auto;
+                margin-top: 20px;
+            }
+
+            .cart-body {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+
+    <div class="brand">
+        <i class="bi bi-shop me-2"></i>
+        <span>My POS</span>
+    </div>
+
+    <div class="sidebar-menu">
+
+        <a href="#" class="active">
+            <i class="bi bi-grid"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-cart3"></i>
+            <span>POS</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-box-seam"></i>
+            <span>Products</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-tags"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-receipt"></i>
+            <span>Orders</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-people"></i>
+            <span>Customers</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-truck"></i>
+            <span>Suppliers</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-boxes"></i>
+            <span>Inventory</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-bar-chart"></i>
+            <span>Reports</span>
+        </a>
+
+        <a href="#">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+        </a>
+
+    </div>
+</div>
+
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+        <div>
+            <button class="btn btn-light d-md-none">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+
+        <div class="input-group search-box">
+            <span class="input-group-text bg-white">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input
+                type="text"
+                class="form-control"
+                placeholder="Search products..."
+            >
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <button class="btn btn-light position-relative">
+                <i class="bi bi-bell fs-5"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    3
+                </span>
+            </button>
+
+            <div class="d-flex align-items-center gap-2">
+                <div
+                    class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                    style="width:40px;height:40px;"
+                >
+                    A
+                </div>
+
+                <div class="d-none d-md-block">
+                    <small class="text-muted">Welcome</small>
+                    <div class="fw-bold">Admin</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CONTENT ================= -->
+    <div class="content">
+
+        <div class="row g-4">
+
+            <!-- PRODUCT AREA -->
+            <div class="col-lg-8">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+                        <div class="page-title">
+                            Point of Sale
+                        </div>
+
+                        <small class="text-muted">
+                            Select products to add to cart
+                        </small>
+                    </div>
+
+                    <button class="btn btn-outline-secondary">
+                        <i class="bi bi-upc-scan"></i>
+                        Scan Barcode
+                    </button>
+
+                </div>
+
+
+                <!-- CATEGORIES -->
+                <div class="mb-4">
+
+                    <button class="btn btn-primary category-btn">
+                        All
+                    </button>
+
+                    <button class="btn btn-outline-primary category-btn">
+                        Food
+                    </button>
+
+                    <button class="btn btn-outline-primary category-btn">
+                        Drinks
+                    </button>
+
+                    <button class="btn btn-outline-primary category-btn">
+                        Electronics
+                    </button>
+
+                    <button class="btn btn-outline-primary category-btn">
+                        Accessories
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCTS -->
+                <div class="row g-3">
+
+                    <!-- Product 1 -->
+                    <div class="col-md-4 col-xl-3">
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <i class="bi bi-cup-hot"></i>
+                            </div>
+
+                            <div class="product-info">
+
+                                <div class="product-name">
+                                    Coffee
+                                </div>
+
+                                <div class="stock">
+                                    Stock: 50
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+
+                                    <span class="product-price">
+                                        $3.00
+                                    </span>
+
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 2 -->
+                    <div class="col-md-4 col-xl-3">
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <i class="bi bi-cup-straw"></i>
+                            </div>
+
+                            <div class="product-info">
+
+                                <div class="product-name">
+                                    Soft Drink
+                                </div>
+
+                                <div class="stock">
+                                    Stock: 35
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+
+                                    <span class="product-price">
+                                        $2.50
+                                    </span>
+
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 3 -->
+                    <div class="col-md-4 col-xl-3">
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <i class="bi bi-phone"></i>
+                            </div>
+
+                            <div class="product-info">
+
+                                <div class="product-name">
+                                    Smartphone
+                                </div>
+
+                                <div class="stock">
+                                    Stock: 12
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+
+                                    <span class="product-price">
+                                        $450.00
+                                    </span>
+
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 4 -->
+                    <div class="col-md-4 col-xl-3">
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <i class="bi bi-headphones"></i>
+                            </div>
+
+                            <div class="product-info">
+
+                                <div class="product-name">
+                                    Headphones
+                                </div>
+
+                                <div class="stock">
+                                    Stock: 25
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+
+                                    <span class="product-price">
+                                        $35.00
+                                    </span>
+
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 5 -->
+                    <div class="col-md-4 col-xl-3">
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <i class="bi bi-keyboard"></i>
+                            </div>
+
+                            <div class="product-info">
+
+                                <div class="product-name">
+                                    Keyboard
+                                </div>
+
+                                <div class="stock">
+                                    Stock: 18
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+
+                                    <span class="product-price">
+                                        $28.00
+                                    </span>
+
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product 6 -->
+                    <div class="col-md-4 col-xl-3">
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <i class="bi bi-mouse"></i>
+                            </div>
+
+                            <div class="product-info">
+
+                                <div class="product-name">
+                                    Wireless Mouse
+                                </div>
+
+                                <div class="stock">
+                                    Stock: 20
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+
+                                    <span class="product-price">
+                                        $20.00
+                                    </span>
+
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CART ================= -->
+            <div class="col-lg-4">
+
+                <div class="cart-card">
+
+                    <div class="cart-header d-flex justify-content-between">
+
+                        <span>
+                            <i class="bi bi-cart3 me-2"></i>
+                            Current Order
+                        </span>
+
+                        <button class="btn btn-sm btn-outline-danger">
+                            Clear
+                        </button>
+
+                    </div>
+
+
+                    <!-- CART ITEMS -->
+                    <div class="cart-body">
+
+                        <!-- Item 1 -->
+                        <div class="cart-item">
+
+                            <div>
+
+                                <div class="cart-item-name">
+                                    Coffee
+                                </div>
+
+                                <small class="text-muted">
+                                    $3.00 each
+                                </small>
+
+                                <div class="quantity-control">
+
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        -
+                                    </button>
+
+                                    <span class="px-2">
+                                        2
+                                    </span>
+
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="text-end">
+
+                                <strong>
+                                    $6.00
+                                </strong>
+
+                                <button class="btn btn-sm text-danger d-block ms-auto">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Item 2 -->
+                        <div class="cart-item">
+
+                            <div>
+
+                                <div class="cart-item-name">
+                                    Headphones
+                                </div>
+
+                                <small class="text-muted">
+                                    $35.00 each
+                                </small>
+
+                                <div class="quantity-control">
+
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        -
+                                    </button>
+
+                                    <span class="px-2">
+                                        1
+                                    </span>
+
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="text-end">
+
+                                <strong>
+                                    $35.00
+                                </strong>
+
+                                <button class="btn btn-sm text-danger d-block ms-auto">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Item 3 -->
+                        <div class="cart-item">
+
+                            <div>
+
+                                <div class="cart-item-name">
+                                    Soft Drink
+                                </div>
+
+                                <small class="text-muted">
+                                    $2.50 each
+                                </small>
+
+                                <div class="quantity-control">
+
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        -
+                                    </button>
+
+                                    <span class="px-2">
+                                        2
+                                    </span>
+
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="text-end">
+
+                                <strong>
+                                    $5.00
+                                </strong>
+
+                                <button class="btn btn-sm text-danger d-block ms-auto">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CART FOOTER -->
+                    <div class="cart-footer">
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong>$46.00</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Discount</span>
+                            <strong>$0.00</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tax (5%)</span>
+                            <strong>$2.30</strong>
+                        </div>
+
+                        <hr>
+
+                        <div class="summary-row">
+                            <span>Total</span>
+                            <span class="grand-total">
+                                $48.30
+                            </span>
+                        </div>
+
+                        <button class="btn btn-primary pay-btn mt-2">
+                            <i class="bi bi-credit-card me-2"></i>
+                            Proceed to Payment
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
+```

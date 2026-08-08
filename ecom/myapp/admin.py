@@ -4,3 +4,4 @@ from .models import *
 admin.site.register(Product)
 admin.site.register(Cart)
 admin.site.register(SaleReport)
+admin.site.register(SaleInv)
